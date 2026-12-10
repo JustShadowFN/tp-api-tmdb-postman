@@ -53,4 +53,7 @@ Postman donne alors une URL publique du type `https://documenter.getpostman.com/
 Pour vérifier qu'elle est bien publiée, on ouvre cette URL dans une fenêtre de navigation privée (sans être connecté à Postman) :
 si la page de documentation s'affiche, elle est accessible depuis le web.
 
-Lien de la documentation publiée : _à ajouter après la publication_
+Lien de la documentation publiée : https://documenter.getpostman.com/view/60817257/2sBYPy1WPg
+
+Vérification : ouverte sans être connecté à Postman, l'URL renvoie bien la page « TP API TMDB » (HTTP 200).
+L'URL est donc publiée et accessible depuis le web.
