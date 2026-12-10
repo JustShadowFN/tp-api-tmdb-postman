@@ -1,0 +1,184 @@
+{
+  "info": {
+    "name": "TP API TMDB",
+    "description": "Collection des exercices du TP « Utilisation d'une API » avec l'API TMDB (The Movie Database).\n\nToutes les requêtes utilisent deux variables de collection :\n- `base_url` : https://api.themoviedb.org/3\n- `api_key` : la clé API TMDB (à mettre dans l'onglet Variables de la collection)\n\nLa clé est passée dans le paramètre `api_key` de chaque requête.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.themoviedb.org/3" },
+    { "key": "api_key", "value": "COLLER_LA_CLE_API_ICI" }
+  ],
+  "item": [
+    {
+      "name": "Exercice 1.1 - Recherche d'un film par titre",
+      "item": [
+        {
+          "name": "Rechercher Inception",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/search/movie?api_key={{api_key}}&query=Inception&language=fr-FR",
+            "description": "Recherche un film par son titre avec la route `/search/movie`.\n\nParamètres :\n- `query` : le titre recherché (Inception)\n- `language` : langue des résultats (fr-FR)\n\nLa réponse contient `results`, une liste de films avec leur `id` TMDB, leur titre, leur date de sortie et leur note (`vote_average`). Inception a l'id **27205**."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exercice 1.2 - Recherche avec filtres multiples",
+      "item": [
+        {
+          "name": "Films de 2010 bien notés",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/discover/movie?api_key={{api_key}}&primary_release_year=2010&vote_average.gte=7.5&vote_count.gte=1000&sort_by=vote_average.desc&language=fr-FR",
+            "description": "Recherche de films avec plusieurs filtres grâce à la route `/discover/movie`.\n\nParamètres :\n- `primary_release_year` : année de sortie (2010)\n- `vote_average.gte` : note TMDB minimale (7.5)\n- `vote_count.gte` : nombre de votes minimum (1000) pour éviter les films avec très peu de votes\n- `sort_by` : tri par note décroissante\n- `language` : fr-FR\n\nOn obtient uniquement des films sortis en 2010 avec une note d'au moins 7.5, comme Inception."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exercice 2 - Détails d'un film",
+      "item": [
+        {
+          "name": "Détails d'Inception",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/27205?api_key={{api_key}}&language=fr-FR&append_to_response=credits",
+            "description": "Récupère les détails d'un film à partir de son id TMDB trouvé à l'exercice 1 (27205 pour Inception) avec la route `/movie/{id}`.\n\nOn ajoute `append_to_response=credits` pour avoir aussi les acteurs dans la même réponse.\n\nChamps utiles : `title`, `release_date`, `overview` (synopsis), `runtime`, `genres`, `vote_average`, `imdb_id` et `credits.cast` (les acteurs)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exercice 3 - Rechercher un acteur",
+      "item": [
+        {
+          "name": "Rechercher Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/search/person?api_key={{api_key}}&query=Leonardo DiCaprio&language=fr-FR",
+            "description": "Recherche une personne par son nom avec la route `/search/person`.\n\nParamètre `query` : Leonardo DiCaprio.\n\nDans `results[0]` on trouve l'`id` TMDB de l'acteur : **6193**, ainsi que `known_for`, quelques films pour lesquels il est connu."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exercice 4 - Filmographie d'un acteur",
+      "item": [
+        {
+          "name": "Filmographie de Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/person/6193/movie_credits?api_key={{api_key}}&language=fr-FR",
+            "description": "Récupère la filmographie d'un acteur à partir de son id TMDB (6193, trouvé à l'exercice 3) avec la route `/person/{id}/movie_credits`.\n\nLa liste `cast` contient tous les films où il joue, avec pour chacun l'`id` du film, son titre, le personnage joué (`character`) et la date de sortie."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exercice 5 - Films populaires",
+      "item": [
+        {
+          "name": "Films populaires - page 1",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=1",
+            "description": "Liste des films populaires du moment avec la route `/movie/popular`.\n\nL'API renvoie 20 films par page, donc pour avoir les 30 films les plus populaires il faut la page 1 (films 1 à 20) et la page 2 (films 21 à 40, on garde les 10 premiers)."
+          }
+        },
+        {
+          "name": "Films populaires - page 2",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/popular?api_key={{api_key}}&language=fr-FR&page=2",
+            "description": "Deuxième page des films populaires (films 21 à 40). Avec la page 1, on a les 30 premiers films."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exercice 6 - Comparer les notes des films d'un acteur",
+      "item": [
+        {
+          "name": "1. ID de Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/search/person?api_key={{api_key}}&query=Leonardo DiCaprio",
+            "description": "Étape 1 : on récupère l'id TMDB de l'acteur (6193)."
+          }
+        },
+        {
+          "name": "2. Films de Leonardo DiCaprio",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/person/6193/movie_credits?api_key={{api_key}}",
+            "description": "Étape 2 : la liste des films où il a joué (tableau `cast`).\n\nÉtape 3 : ids des films retenus :\n- Inception : 27205\n- Titanic : 597\n- Le Loup de Wall Street : 106646\n- Shutter Island : 11324\n- Les Infiltrés : 1422\n- Django Unchained : 68718\n- Arrête-moi si tu peux : 640\n- The Revenant : 281957"
+          }
+        },
+        {
+          "name": "Inception (27205)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/27205?api_key={{api_key}}",
+            "description": "Détails d'Inception. On regarde `vote_average` (note TMDB) et `popularity`."
+          }
+        },
+        {
+          "name": "Titanic (597)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/597?api_key={{api_key}}",
+            "description": "Détails de Titanic. On regarde `vote_average` et `popularity`."
+          }
+        },
+        {
+          "name": "Le Loup de Wall Street (106646)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/106646?api_key={{api_key}}",
+            "description": "Détails du Loup de Wall Street. On regarde `vote_average` et `popularity`."
+          }
+        },
+        {
+          "name": "Shutter Island (11324)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/11324?api_key={{api_key}}",
+            "description": "Détails de Shutter Island. On regarde `vote_average` et `popularity`."
+          }
+        },
+        {
+          "name": "Les Infiltrés (1422)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/1422?api_key={{api_key}}",
+            "description": "Détails des Infiltrés. On regarde `vote_average` et `popularity`."
+          }
+        },
+        {
+          "name": "Django Unchained (68718)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/68718?api_key={{api_key}}",
+            "description": "Détails de Django Unchained. On regarde `vote_average` et `popularity`."
+          }
+        },
+        {
+          "name": "Arrête-moi si tu peux (640)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/640?api_key={{api_key}}",
+            "description": "Détails d'Arrête-moi si tu peux. On regarde `vote_average` et `popularity`."
+          }
+        },
+        {
+          "name": "The Revenant (281957)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/movie/281957?api_key={{api_key}}",
+            "description": "Détails de The Revenant. On regarde `vote_average` et `popularity`."
+          }
+        }
+      ]
+    }
+  ]
+}
