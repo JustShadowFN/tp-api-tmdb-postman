@@ -32,19 +32,21 @@ Chaque requête a une description : c'est elle qui sert de documentation quand P
 
 **Exercice 6** : films comparés (ids récupérés dans `movie_credits`) :
 
-| Film | id TMDB | Note TMDB (`vote_average`) |
-|---|---|---|
-| Inception | 27205 | ≈ 8.4 |
-| Django Unchained | 68718 | ≈ 8.2 |
-| Shutter Island | 11324 | ≈ 8.2 |
-| Les Infiltrés | 1422 | ≈ 8.2 |
-| Arrête-moi si tu peux | 640 | ≈ 8.0 |
-| Le Loup de Wall Street | 106646 | ≈ 8.0 |
-| Titanic | 597 | ≈ 7.9 |
-| The Revenant | 281957 | ≈ 7.5 |
+| Film | id TMDB | Note TMDB (`vote_average`) | Votes (`vote_count`) |
+|---|---|---|---|
+| Inception | 27205 | 8.373 | 40 965 |
+| Django Unchained | 68718 | 8.194 | 29 128 |
+| Shutter Island | 11324 | 8.194 | 26 980 |
+| Les Infiltrés | 1422 | 8.160 | 17 067 |
+| Le Loup de Wall Street | 106646 | 8.027 | 27 110 |
+| Arrête-moi si tu peux | 640 | 7.978 | 18 013 |
+| Titanic | 597 | 7.900 | 28 229 |
+| The Revenant | 281957 | 7.543 | 20 050 |
 
-Les trois films les mieux notés sont **Inception**, puis **Django Unchained** et **Shutter Island**
-(Les Infiltrés est juste derrière, les notes bougent un peu avec les votes).
+Notes relevées via `GET /movie/{id}` le 10/12/2026.
+
+Les trois films les mieux notés sont **Inception** (8.373), puis **Django Unchained** et **Shutter Island**
+(8.194 chacun, Django a plus de votes). Les Infiltrés est juste derrière (8.160) ; les notes bougent un peu avec les votes.
 
 **Exercice 7** : la documentation se publie depuis Postman : sur la collection, **⋯ > View documentation > Publish**.
 Postman donne alors une URL publique du type `https://documenter.getpostman.com/view/...`.
